@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniss Cherkaoui — Senior Data Engineer & Tech Lead GCP & AI</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Senior Data Engineer & Tech Lead GCP with 10+ years of experience. Expert in GCP, BigQuery, dbt, Looker, Generative AI & RAG. Available remotely — Paris, Brussels, London, Geneva, International." />
+  <meta name="keywords" content="Senior Data Engineer, Tech Lead GCP, BigQuery, dbt, Looker, Vertex AI, RAG, Gemini, Data Mesh, Python, Terraform, Airflow" />
+  <meta name="author" content="Aniss Cherkaoui Rhazouani" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aniss Cherkaoui — Senior Data Engineer & Tech Lead GCP & AI" />
+  <meta property="og:description" content="Senior Data Engineer & Tech Lead GCP with 10+ years of experience at Carrefour, L'Oréal, BlaBlaCar, Sephora. Expert in GCP, BigQuery, dbt, Generative AI & RAG." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/AnissC" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Aniss Cherkaoui — Senior Data Engineer & Tech Lead GCP & AI" />
+  <meta name="twitter:description" content="Senior Data Engineer & Tech Lead GCP — GCP, BigQuery, dbt, Looker, Vertex AI, RAG, Gemini." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0e1a;
+      --bg2:       #0f1526;
+      --bg3:       #151d30;
+      --card:      #111827;
+      --border:    rgba(99,179,237,.15);
+      --accent:    #63b3ed;
+      --accent2:   #90cdf4;
+      --green:     #68d391;
+      --purple:    #b794f4;
+      --orange:    #f6ad55;
+      --text:      #e2e8f0;
+      --muted:     #718096;
+      --radius:    12px;
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent2); }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── Noise overlay ─────────────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Nav ────────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(10,14,26,.85);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: .9rem;
+      color: var(--accent);
+      letter-spacing: .04em;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .85rem;
+      color: var(--muted);
+      letter-spacing: .03em;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex; align-items: center;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0a0e1a;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99,179,237,.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(99,179,237,.1);
+      border: 1px solid rgba(99,179,237,.25);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: .05em;
+    }
+
+    .hero-tag .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.8); }
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title strong { color: var(--accent2); font-weight: 600; }
+
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .3rem .85rem;
+      font-size: .76rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .badge.highlight {
+      background: rgba(99,179,237,.12);
+      border-color: rgba(99,179,237,.35);
+      color: var(--accent2);
+    }
+
+    .hero-cta {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .7rem 1.6rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .88rem;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0e1a;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,179,237,.3); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─── Section Layout ──────────────────────────────────────────────────────── */
+    section { padding: 5rem 0; position: relative; }
+    section:nth-child(even) { background: var(--bg2); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── Stats ────────────────────────────────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card:hover { transform: translateY(-4px); border-color: rgba(99,179,237,.4); }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── About ─────────────────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #a0aec0;
+      font-size: .95rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p strong { color: var(--accent2); }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-list li {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .88rem;
+    }
+
+    .contact-list .icon {
+      width: 36px; height: 36px;
+      background: rgba(99,179,237,.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── Skills ─────────────────────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .skill-category:hover { transform: translateY(-3px); border-color: rgba(99,179,237,.35); }
+
+    .skill-cat-header {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-cat-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .skill-cat-icon.ai    { background: rgba(104,211,145,.15); }
+    .skill-cat-icon.gcp   { background: rgba(99,179,237,.15); }
+    .skill-cat-icon.data  { background: rgba(183,148,244,.15); }
+    .skill-cat-icon.mlops { background: rgba(246,173,85,.15); }
+    .skill-cat-icon.bi    { background: rgba(252,129,129,.15); }
+    .skill-cat-icon.lang  { background: rgba(99,179,237,.15); }
+
+    .skill-cat-name {
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    .skill-tags {
+      display: flex; flex-wrap: wrap; gap: .4rem;
+    }
+
+    .skill-tag {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .2rem .6rem;
+      font-size: .75rem;
+      color: #a0aec0;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 400;
+    }
+
+    .skill-tag.primary {
+      background: rgba(99,179,237,.1);
+      border-color: rgba(99,179,237,.3);
+      color: var(--accent2);
+    }
+
+    /* ─── Experience Timeline ────────────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+      opacity: .3;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: .35rem;
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(99,179,237,.5);
+    }
+
+    .timeline-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition);
+    }
+
+    .timeline-card:hover { border-color: rgba(99,179,237,.4); }
+
+    .timeline-header {
+      display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start;
+      margin-bottom: .75rem;
+    }
+
+    .timeline-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      background: rgba(99,179,237,.1);
+      border: 1px solid rgba(99,179,237,.2);
+      border-radius: 6px;
+      padding: .2rem .6rem;
+      white-space: nowrap;
+    }
+
+    .timeline-company {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timeline-role {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: .75rem;
+      font-style: italic;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: .4rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-bullets li {
+      font-size: .875rem;
+      color: #a0aec0;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--accent);
+      font-size: .7rem;
+      top: .15rem;
+    }
+
+    .stack-line {
+      display: flex; flex-wrap: wrap; gap: .35rem;
+      margin-top: .75rem;
+    }
+
+    .stack-pill {
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 5px;
+      padding: .15rem .5rem;
+      font-size: .7rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── Projects ───────────────────────────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: transform var(--transition), border-color var(--transition);
+      display: flex; flex-direction: column; gap: .75rem;
+    }
+
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(99,179,237,.4); }
+
+    .project-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: .05em;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: .875rem;
+      color: #a0aec0;
+      flex: 1;
+    }
+
+    /* ─── Education ──────────────────────────────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+
+    .edu-school {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: .6rem;
+      margin-top: .5rem;
+    }
+
+    .cert-list li {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .85rem;
+      color: #a0aec0;
+    }
+
+    .cert-icon {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── Soft Skills ────────────────────────────────────────────────────────── */
+    .soft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .soft-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color var(--transition);
+    }
+
+    .soft-card:hover { border-color: rgba(99,179,237,.35); }
+
+    .soft-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    .soft-name {
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: .25rem;
+    }
+
+    .soft-desc {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .footer-links li a {
+      font-size: .85rem;
+      color: var(--muted);
+      display: flex; align-items: center; gap: .4rem;
+      transition: color var(--transition);
+    }
+
+    .footer-links li a:hover { color: var(--accent); }
+
+    .footer-copy {
+      margin-top: 2rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ─── Animations ─────────────────────────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── i18n visibility ─────────────────────────────────────────────────────── */
+    .lang-hidden { display: none !important; }
+
+    /* ─── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .timeline { padding-left: 1.5rem; }
+      .timeline-dot { left: -2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">&lt; Aniss /&gt;</div>
+
+  <ul class="nav-links">
+    <li><a href="#about"    data-lang="fr">À propos</a>   <a href="#about"    data-lang="en">About</a></li>
+    <li><a href="#skills"   data-lang="fr">Compétences</a><a href="#skills"   data-lang="en">Skills</a></li>
+    <li><a href="#xp"       data-lang="fr">Expériences</a><a href="#xp"       data-lang="en">Experience</a></li>
+    <li><a href="#projects" data-lang="fr">Projets</a>    <a href="#projects" data-lang="en">Projects</a></li>
+    <li><a href="#edu"      data-lang="fr">Formation</a>  <a href="#edu"      data-lang="en">Education</a></li>
+  </ul>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      <span data-lang="fr">Disponible — Remote · Paris · Bruxelles · Londres · Genève · International</span>
+      <span data-lang="en">Available — Remote · Paris · Brussels · London · Geneva · International</span>
+    </div>
+
+    <h1 class="hero-name">Aniss Cherkaoui</h1>
+
+    <p class="hero-title" data-lang="fr">
+      <strong>Senior Data Engineer</strong> · Tech Lead GCP &amp; AI
+    </p>
+    <p class="hero-title" data-lang="en">
+      <strong>Senior Data Engineer</strong> · Tech Lead GCP &amp; AI
+    </p>
+
+    <div class="hero-badges">
+      <span class="badge highlight">GCP</span>
+      <span class="badge highlight">BigQuery</span>
+      <span class="badge highlight">Vertex AI</span>
+      <span class="badge highlight">Gemini</span>
+      <span class="badge highlight">RAG</span>
+      <span class="badge">dbt</span>
+      <span class="badge">Looker</span>
+      <span class="badge">Airflow</span>
+      <span class="badge">Terraform</span>
+      <span class="badge">Python</span>
+      <span class="badge">Data Mesh</span>
+      <span class="badge">LLM</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="mailto:aniss.cherkaoui@gmail.com" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        aniss.cherkaoui@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/anisscherkaoui/" target="_blank" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="CV_Aniss_CHERKAOUI_2026.pdf" download class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-lang="fr">Télécharger le CV</span>
+        <span data-lang="en">Download CV</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">// profile</p>
+    <h2 class="section-title" data-lang="fr">À propos</h2>
+    <h2 class="section-title" data-lang="en">About me</h2>
+
+    <!-- Stats -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label" data-lang="fr">Ans d'expérience</div>
+        <div class="stat-label" data-lang="en">Years of experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label" data-lang="fr">Grands comptes</div>
+        <div class="stat-label" data-lang="en">Major companies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label" data-lang="fr">Projets IA / RAG</div>
+        <div class="stat-label" data-lang="en">AI / RAG projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4+</div>
+        <div class="stat-label" data-lang="fr">Certifications</div>
+        <div class="stat-label" data-lang="en">Certifications</div>
+      </div>
+    </div>
+
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p data-lang="fr">
+          <strong>Senior Data Engineer &amp; Tech Lead GCP</strong> avec plus de 10 ans d'expérience sur des grands comptes
+          (Carrefour, L'Oréal, Sephora) et scale-ups (BlaBlaCar).
+        </p>
+        <p data-lang="fr">
+          Expert en conception et industrialisation de <strong>pipelines data complexes</strong> (ELT, Data Mesh, Data Mart)
+          et en architecture GCP end-to-end.
+        </p>
+        <p data-lang="fr">
+          Forte montée en compétences sur <strong>l'IA générative et le RAG</strong> : développement de chatbots grounded
+          sur données internes, avec Vertex AI Embeddings, BigQuery Vector Search et Gemini.
+        </p>
+        <p data-lang="fr">
+          Profil Lead avec expérience de <strong>gestion d'équipes</strong> et d'alignement technique/métier.
+        </p>
+
+        <p data-lang="en">
+          <strong>Senior Data Engineer &amp; Tech Lead GCP</strong> with 10+ years of experience at major companies
+          (Carrefour, L'Oréal, Sephora) and scale-ups (BlaBlaCar).
+        </p>
+        <p data-lang="en">
+          Expert in designing and industrializing <strong>complex data pipelines</strong> (ELT, Data Mesh, Data Mart)
+          and end-to-end GCP architecture.
+        </p>
+        <p data-lang="en">
+          Strong expertise in <strong>Generative AI &amp; RAG</strong>: building chatbots grounded on internal data
+          using Vertex AI Embeddings, BigQuery Vector Search, and Gemini.
+        </p>
+        <p data-lang="en">
+          Lead profile with proven experience in <strong>team management</strong> and technical/business alignment.
+        </p>
+
+        <!-- Language info -->
+        <div style="margin-top:1.25rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+          <span class="badge">🇫🇷 Français (natif)</span>
+          <span class="badge">🇬🇧 English (TOEIC 810)</span>
+        </div>
+      </div>
+
+      <div>
+        <ul class="contact-list">
+          <li>
+            <div class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <a href="mailto:aniss.cherkaoui@gmail.com">aniss.cherkaoui@gmail.com</a>
+          </li>
+          <li>
+            <div class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg></div>
+            <span>+33 6 73 51 22 74</span>
+          </li>
+          <li>
+            <div class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></div>
+            <a href="https://github.com/AnissC" target="_blank">github.com/AnissC</a>
+          </li>
+          <li>
+            <div class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            <a href="https://www.linkedin.com/in/anisscherkaoui/" target="_blank">linkedin.com/in/anisscherkaoui</a>
+          </li>
+          <li>
+            <div class="icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <span data-lang="fr">Remote · Paris · Bruxelles · Londres · Genève · International</span>
+            <span data-lang="en">Remote · Paris · Brussels · London · Geneva · International</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ────────────────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">// stack</p>
+    <h2 class="section-title" data-lang="fr">Compétences techniques</h2>
+    <h2 class="section-title" data-lang="en">Technical skills</h2>
+
+    <div class="skills-grid fade-in">
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon ai">🤖</div>
+          <div class="skill-cat-name" data-lang="fr">IA Générative</div>
+          <div class="skill-cat-name" data-lang="en">Generative AI</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">RAG</span>
+          <span class="skill-tag primary">Vertex AI Embeddings</span>
+          <span class="skill-tag primary">BigQuery VECTOR_SEARCH</span>
+          <span class="skill-tag primary">Gemini 2.5 Flash</span>
+          <span class="skill-tag primary">LLM</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Chunking</span>
+          <span class="skill-tag">Cosine Similarity</span>
+          <span class="skill-tag">Google AI Studio</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon gcp">☁</div>
+          <div class="skill-cat-name">GCP</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">BigQuery</span>
+          <span class="skill-tag primary">Vertex AI</span>
+          <span class="skill-tag primary">Looker / LookML</span>
+          <span class="skill-tag">Dataform</span>
+          <span class="skill-tag">Cloud Composer / Airflow</span>
+          <span class="skill-tag">Cloud Run</span>
+          <span class="skill-tag">Cloud Functions</span>
+          <span class="skill-tag">PubSub</span>
+          <span class="skill-tag">Cloud Build</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">GCS</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon data">⚡</div>
+          <div class="skill-cat-name">Data Engineering</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">Python</span>
+          <span class="skill-tag primary">SQL</span>
+          <span class="skill-tag primary">dbt</span>
+          <span class="skill-tag primary">Apache Airflow</span>
+          <span class="skill-tag">ELT/ETL</span>
+          <span class="skill-tag">Data Mesh</span>
+          <span class="skill-tag">Data Mart</span>
+          <span class="skill-tag">API REST</span>
+          <span class="skill-tag">Kafka</span>
+          <span class="skill-tag">PySpark</span>
+          <span class="skill-tag">Databricks</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon mlops">🔧</div>
+          <div class="skill-cat-name">MLOps / DevOps</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">GitLab CI/CD</span>
+          <span class="skill-tag primary">GitHub Actions</span>
+          <span class="skill-tag primary">Docker</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">Dataplex</span>
+          <span class="skill-tag">Monte Carlo</span>
+          <span class="skill-tag">JIRA</span>
+          <span class="skill-tag">Scrum</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon bi">📊</div>
+          <div class="skill-cat-name">BI / Analytics</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">Looker</span>
+          <span class="skill-tag primary">LookML</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">SAP BO BI4</span>
+          <span class="skill-tag">Micro Strategy</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon lang">💻</div>
+          <div class="skill-cat-name" data-lang="fr">Langages</div>
+          <div class="skill-cat-name" data-lang="en">Languages</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag primary">Python</span>
+          <span class="skill-tag primary">SQL</span>
+          <span class="skill-tag">PL/SQL</span>
+          <span class="skill-tag">LookML</span>
+          <span class="skill-tag">MDX</span>
+          <span class="skill-tag">Liquid</span>
+          <span class="skill-tag">Shell/Unix</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ────────────────────────────────────────────────────────────── -->
+<section id="xp">
+  <div class="container">
+    <p class="section-label">// career</p>
+    <h2 class="section-title" data-lang="fr">Expériences professionnelles</h2>
+    <h2 class="section-title" data-lang="en">Work experience</h2>
+
+    <div class="timeline fade-in">
+
+      <!-- Carrefour -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-period">Oct. 2024 – 2026</span>
+            <span class="timeline-company">Carrefour</span>
+          </div>
+          <div class="timeline-role" data-lang="fr">Data Architect &amp; Tech Lead Data Engineer GCP</div>
+          <div class="timeline-role" data-lang="en">Data Architect &amp; Tech Lead Data Engineer GCP</div>
+          <ul class="timeline-bullets">
+            <li data-lang="fr">Pilotage et delivery de plusieurs projets data from scratch (conception, développement, mise en production) en autonomie et encadrement d'équipes.</li>
+            <li data-lang="fr">Mise en place d'un <strong>agent conversationnel IA</strong> pluggé sur le modèle sémantique Looker — requêtes en langage naturel (Conversational Analytics).</li>
+            <li data-lang="fr">Architecture data GCP end-to-end : ingestion, transformation dbt, exposition Looker/LookML, orchestration Airflow/Cloud Composer.</li>
+            <li data-lang="fr">Standards data quality via Dataplex et gouvernance des pipelines CI/CD GitLab.</li>
+            <li data-lang="en">End-to-end ownership of multiple data projects from scratch — conception, development, production delivery, team leadership.</li>
+            <li data-lang="en">Deployed a <strong>conversational AI agent</strong> wired to the Looker semantic model, enabling business users to query data in natural language.</li>
+            <li data-lang="en">GCP end-to-end data architecture: ingestion, dbt transformation, Looker/LookML exposure, Airflow/Cloud Composer orchestration.</li>
+            <li data-lang="en">Data quality standards with Dataplex and GitLab CI/CD pipeline governance.</li>
+          </ul>
+          <div class="stack-line">
+            <span class="stack-pill">GCP</span><span class="stack-pill">BigQuery</span><span class="stack-pill">Python</span>
+            <span class="stack-pill">dbt</span><span class="stack-pill">Looker</span><span class="stack-pill">LookML</span>
+            <span class="stack-pill">Terraform</span><span class="stack-pill">Airflow</span><span class="stack-pill">Dataplex</span>
+            <span class="stack-pill">Vertex AI</span><span class="stack-pill">Gemini</span><span class="stack-pill">GitLab CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L'Oréal -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-period">2021 – 2026</span>
+            <span class="timeline-company">L'Oréal — Paris</span>
+          </div>
+          <div class="timeline-role" data-lang="fr">Tech Lead Data Engineer GCP</div>
+          <div class="timeline-role" data-lang="en">Tech Lead Data Engineer GCP</div>
+          <ul class="timeline-bullets">
+            <li data-lang="fr">Tech Lead : supervision technique, architecture des pipelines, encadrement et montée en compétences des équipes sur GCP, SQL et Looker.</li>
+            <li data-lang="fr"><strong>Bright Genius</strong> — Agent IA conversationnel : conception et déploiement d'un agent IA pluggé sur le modèle sémantique Looker, intégration LLM + Looker Conversational Analytics, guardrails anti-hallucination.</li>
+            <li data-lang="fr"><strong>TikTok NAV Project</strong> : pipelines Dataform pour analyses temps réel, data quality automatisée via Dataplex.</li>
+            <li data-lang="fr"><strong>USE CASE BRIGHT</strong> : modélisation dbt + BigQuery, dashboards Looker/LookML.</li>
+            <li data-lang="fr"><strong>Customer SSDS</strong> : pipelines Python/SQL/API, architecture Domain/Use Case sur BigQuery.</li>
+            <li data-lang="en">Tech Lead: technical supervision, pipeline architecture, team upskilling on GCP, SQL, and Looker.</li>
+            <li data-lang="en"><strong>Bright Genius</strong> — Conversational AI agent: designed and deployed an AI agent wired to the Looker semantic model with LLM integration, semantic context management, and anti-hallucination guardrails.</li>
+            <li data-lang="en"><strong>TikTok NAV Project</strong>: Dataform pipelines for real-time analytics, automated data quality via Dataplex.</li>
+            <li data-lang="en"><strong>USE CASE BRIGHT</strong>: dbt + BigQuery modelling, Looker/LookML dashboards.</li>
+            <li data-lang="en"><strong>Customer SSDS</strong>: Python/SQL/API pipelines, Domain/Use Case architecture on BigQuery.</li>
+          </ul>
+          <div class="stack-line">
+            <span class="stack-pill">GCP</span><span class="stack-pill">BigQuery</span><span class="stack-pill">dbt</span>
+            <span class="stack-pill">Looker</span><span class="stack-pill">LookML</span><span class="stack-pill">Dataform</span>
+            <span class="stack-pill">Terraform</span><span class="stack-pill">Airflow</span><span class="stack-pill">Dataplex</span>
+            <span class="stack-pill">API REST</span><span class="stack-pill">GitLab CI/CD</span><span class="stack-pill">Power BI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BlaBlaCar -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-period">2022 – 2023</span>
+            <span class="timeline-company">BlaBlaCar</span>
+          </div>
+          <div class="timeline-role" data-lang="fr">Senior Data Engineer GCP</div>
+          <div class="timeline-role" data-lang="en">Senior Data Engineer GCP</div>
+          <ul class="timeline-bullets">
+            <li data-lang="fr">Industrialisation de pipelines data SQL/Python de la couche brute au data mart dans un environnement <strong>Data Mesh</strong>.</li>
+            <li data-lang="fr">Conception de modèles dbt robustes, amélioration data quality, collaboration avec Data Analysts et Data Scientists.</li>
+            <li data-lang="fr">Orchestration Airflow, versionning Terraform, revues de code et documentation.</li>
+            <li data-lang="en">Industrialized SQL/Python data pipelines from raw layer to data mart in a <strong>Data Mesh</strong> environment.</li>
+            <li data-lang="en">Designed robust dbt models, improved data quality, and closely collaborated with Data Analysts and Data Scientists.</li>
+            <li data-lang="en">Airflow orchestration, Terraform versioning, code reviews, and documentation.</li>
+          </ul>
+          <div class="stack-line">
+            <span class="stack-pill">GCP</span><span class="stack-pill">BigQuery</span><span class="stack-pill">Python</span>
+            <span class="stack-pill">SQL</span><span class="stack-pill">dbt</span><span class="stack-pill">Airflow</span>
+            <span class="stack-pill">Terraform</span><span class="stack-pill">GitHub</span><span class="stack-pill">Data Mesh</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sephora -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-period">2020 – 2021</span>
+            <span class="timeline-company">Sephora — Paris</span>
+          </div>
+          <div class="timeline-role" data-lang="fr">Data Engineer MSBI / GCP</div>
+          <div class="timeline-role" data-lang="en">Data Engineer MSBI / GCP</div>
+          <ul class="timeline-bullets">
+            <li data-lang="fr"><strong>Projet IRIS</strong> : maintenance et développement de flux MSBI, cubes SSAS.</li>
+            <li data-lang="fr"><strong>Migration MSBI → GCP</strong> : pipelines d'ingestion BigQuery, Cloud Run, Airflow, Looker.</li>
+            <li data-lang="en"><strong>Project IRIS</strong>: maintenance and development of MSBI flows, SSAS cubes.</li>
+            <li data-lang="en"><strong>MSBI → GCP migration</strong>: BigQuery ingestion pipelines, Cloud Run, Airflow, Looker.</li>
+          </ul>
+          <div class="stack-line">
+            <span class="stack-pill">SQL Server</span><span class="stack-pill">SSAS</span><span class="stack-pill">SSIS</span>
+            <span class="stack-pill">GCP</span><span class="stack-pill">BigQuery</span><span class="stack-pill">Python</span>
+            <span class="stack-pill">Cloud Run</span><span class="stack-pill">Airflow</span><span class="stack-pill">Looker</span>
+            <span class="stack-pill">Terraform</span><span class="stack-pill">Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SFR / L'Oréal BI -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-period">2015 – 2020</span>
+            <span class="timeline-company">SFR – Altice Campus &amp; L'Oréal — Paris</span>
+          </div>
+          <div class="timeline-role" data-lang="fr">BI Engineer / Tech Lead BI</div>
+          <div class="timeline-role" data-lang="en">BI Engineer / Tech Lead BI</div>
+          <ul class="timeline-bullets">
+            <li data-lang="fr">BI Engineer : développement flux d'alimentation, cubes SSAS, reporting, documentation Confluence.</li>
+            <li data-lang="fr">Tech Lead BI : administration Informatica + MSBI, mise en place méthode agile, formation des équipes.</li>
+            <li data-lang="fr">L'Oréal – <strong>Projet BOOST TRM</strong> : maintenance et développement cubes SSAS, reporting.</li>
+            <li data-lang="en">BI Engineer: feed flow development, SSAS cubes, reporting, Confluence documentation.</li>
+            <li data-lang="en">Tech Lead BI: Informatica + MSBI administration, agile methodology rollout, team training.</li>
+            <li data-lang="en">L'Oréal — <strong>BOOST TRM Project</strong>: SSAS cube maintenance and development, reporting.</li>
+          </ul>
+          <div class="stack-line">
+            <span class="stack-pill">Informatica 9.5</span><span class="stack-pill">Oracle 11g</span>
+            <span class="stack-pill">SQL Server</span><span class="stack-pill">SAP BO BI4</span>
+            <span class="stack-pill">Power BI</span><span class="stack-pill">SSAS</span><span class="stack-pill">MDX</span>
+            <span class="stack-pill">ElasticSearch</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ───────────────────────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">// poc &amp; side projects</p>
+    <h2 class="section-title" data-lang="fr">Projets personnels</h2>
+    <h2 class="section-title" data-lang="en">Personal projects</h2>
+
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+        <div class="project-period">2025 – 2026</div>
+        <div class="project-title" data-lang="fr">🏥 POC RAG Médical — Chatbot IA (données HAS)</div>
+        <div class="project-title" data-lang="en">🏥 Medical RAG POC — AI Chatbot (HAS data)</div>
+        <div class="project-desc" data-lang="fr">
+          Architecture RAG from scratch sur GCP : ingestion de recommandations médicales HAS, chunking récursif (chunk_size=500, overlap=50),
+          embedding Vertex AI (text-multilingual-embedding-002, 768 dims), stockage et recherche vectorielle BigQuery VECTOR_SEARCH
+          (similarité cosinus, scores 67–83%), génération Gemini 2.5 Flash. Guardrails anti-hallucination, pipeline offline/online découplé,
+          idempotence MD5, CI/CD GitHub Actions.
+        </div>
+        <div class="project-desc" data-lang="en">
+          RAG architecture from scratch on GCP: ingestion of HAS medical guidelines, recursive chunking (chunk_size=500, overlap=50),
+          Vertex AI embeddings (text-multilingual-embedding-002, 768 dims), BigQuery VECTOR_SEARCH storage and retrieval
+          (cosine similarity, scores 67–83%), Gemini 2.5 Flash generation. Anti-hallucination guardrails, decoupled offline/online pipeline,
+          MD5 idempotency, GitHub Actions CI/CD.
+        </div>
+        <div class="stack-line">
+          <span class="stack-pill">GCP</span><span class="stack-pill">Vertex AI</span><span class="stack-pill">BigQuery VECTOR_SEARCH</span>
+          <span class="stack-pill">Gemini 2.5</span><span class="stack-pill">RAG</span><span class="stack-pill">Python</span>
+          <span class="stack-pill">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-period">2019 – 2020</div>
+        <div class="project-title" data-lang="fr">📊 POC Pageview Wikipedia — Pipeline Azure</div>
+        <div class="project-title" data-lang="en">📊 Wikipedia Pageview POC — Azure Pipeline</div>
+        <div class="project-desc" data-lang="fr">
+          Pipeline Azure end-to-end : ingestion des données de pages Wikipedia via Azure Data Factory → Azure Blob Storage →
+          Azure Databricks (ETL) → restitution Power BI.
+        </div>
+        <div class="project-desc" data-lang="en">
+          End-to-end Azure pipeline: ingestion of Wikipedia page data via Azure Data Factory → Azure Blob Storage →
+          Azure Databricks (ETL) → Power BI reporting.
+        </div>
+        <div class="stack-line">
+          <span class="stack-pill">Azure Data Factory</span><span class="stack-pill">Databricks</span>
+          <span class="stack-pill">Blob Storage</span><span class="stack-pill">Azure DevOps</span>
+          <span class="stack-pill">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOFT SKILLS ───────────────────────────────────────────────────────────── -->
+<section id="soft">
+  <div class="container">
+    <p class="section-label">// leadership &amp; transverse</p>
+    <h2 class="section-title" data-lang="fr">Compétences transverses</h2>
+    <h2 class="section-title" data-lang="en">Soft skills</h2>
+
+    <div class="soft-grid fade-in">
+      <div class="soft-card">
+        <div class="soft-icon">🎯</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Leadership technique</div>
+          <div class="soft-name" data-lang="en">Technical Leadership</div>
+          <div class="soft-desc" data-lang="fr">Encadrement d'équipes pluridisciplinaires, montée en compétences des juniors et médiors, animation technique.</div>
+          <div class="soft-desc" data-lang="en">Tech Lead with experience managing cross-functional teams of varying sizes, mentoring junior and mid-level engineers, driving technical best practices.</div>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🏗</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Architecture &amp; Design</div>
+          <div class="soft-name" data-lang="en">Architecture &amp; Design</div>
+          <div class="soft-desc" data-lang="fr">Conception d'architectures data GCP end-to-end, choix technologiques, trade-offs performance/coût.</div>
+          <div class="soft-desc" data-lang="en">End-to-end GCP data architecture design, technology trade-offs (performance/cost), technical documentation and ADRs.</div>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">💬</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Communication métier</div>
+          <div class="soft-name" data-lang="en">Business Alignment</div>
+          <div class="soft-desc" data-lang="fr">Traduction des besoins métiers en solutions techniques, présentation aux stakeholders, vulgarisation IA &amp; Data.</div>
+          <div class="soft-desc" data-lang="en">Translating business needs into technical solutions, presenting to stakeholders, simplifying complex AI/data concepts for non-technical audiences.</div>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🚀</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Gestion de projet</div>
+          <div class="soft-name" data-lang="en">Project Management</div>
+          <div class="soft-desc" data-lang="fr">Pilotage Agile/Scrum, delivery from scratch, coordination multi-équipes (Data, Produit, Métier, SRE).</div>
+          <div class="soft-desc" data-lang="en">Agile/Scrum delivery, from-scratch project ownership, cross-team coordination (Data, Product, Business, SRE).</div>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">🔭</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Veille technologique</div>
+          <div class="soft-name" data-lang="en">Tech Watch</div>
+          <div class="soft-desc" data-lang="fr">Suivi actif IA/GenAI (RAG, LLM, Agents IA), GCP (Vertex AI, Gemini), Data Engineering (dbt, Iceberg, Spark).</div>
+          <div class="soft-desc" data-lang="en">Active monitoring of AI/GenAI trends (RAG, LLM, AI Agents), GCP updates (Vertex AI, Gemini), modern Data Engineering (dbt, Iceberg, Spark).</div>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon">✅</div>
+        <div>
+          <div class="soft-name" data-lang="fr">Qualité &amp; Rigueur</div>
+          <div class="soft-name" data-lang="en">Quality &amp; Rigour</div>
+          <div class="soft-desc" data-lang="fr">Tests unitaires, data quality, CI/CD, revues de code, documentation, observabilité des pipelines.</div>
+          <div class="soft-desc" data-lang="en">Unit testing, data quality, CI/CD, code reviews, technical documentation, pipeline observability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ─────────────────────────────────────────────────────────────── -->
+<section id="edu">
+  <div class="container">
+    <p class="section-label">// education</p>
+    <h2 class="section-title" data-lang="fr">Formation &amp; Certifications</h2>
+    <h2 class="section-title" data-lang="en">Education &amp; Certifications</h2>
+
+    <div class="edu-grid fade-in">
+
+      <div class="edu-card">
+        <div class="edu-degree" data-lang="fr">Master Ingénierie Informatique</div>
+        <div class="edu-degree" data-lang="en">Master's in Computer Engineering</div>
+        <div class="edu-school" data-lang="fr">Option Business Intelligence / Big Data — Paris Sorbonne UPMC &amp; ITESCIA Cergy, 2016</div>
+        <div class="edu-school" data-lang="en">Specialization: Business Intelligence / Big Data — Paris Sorbonne UPMC &amp; ITESCIA Cergy, 2016</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree" data-lang="fr">Certifications</div>
+        <div class="edu-degree" data-lang="en">Certifications</div>
+        <ul class="cert-list">
+          <li><span class="cert-icon"></span> AZ-900 Azure Fundamentals — Microsoft</li>
+          <li><span class="cert-icon"></span> DP-900 Azure Data Fundamentals — Microsoft</li>
+          <li><span class="cert-icon"></span> DP-203 Data Engineering on Azure — Microsoft</li>
+          <li><span class="cert-icon"></span> Build Report in Looker — Google</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Tech interests -->
+    <div style="margin-top:2.5rem;" class="fade-in">
+      <p class="section-label" style="margin-bottom:1rem;">
+        <span data-lang="fr">// intérêts tech</span>
+        <span data-lang="en">// tech interests</span>
+      </p>
+      <div class="skill-tags">
+        <span class="skill-tag primary">IA Générative &amp; LLM</span>
+        <span class="skill-tag primary">RAG &amp; Agents IA</span>
+        <span class="skill-tag">GCP &amp; Google DeepMind</span>
+        <span class="skill-tag">dbt &amp; Apache Iceberg</span>
+        <span class="skill-tag">DuckDB</span>
+        <span class="skill-tag">MLOps &amp; LLMOps</span>
+        <span class="skill-tag">Hugging Face</span>
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">LlamaIndex</span>
+        <span class="skill-tag">Kaggle</span>
+        <span class="skill-tag">Open Source</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-name">Aniss Cherkaoui Rhazouani</div>
+  <p style="font-size:.85rem;color:var(--muted)" data-lang="fr">Senior Data Engineer · Tech Lead GCP &amp; AI</p>
+  <p style="font-size:.85rem;color:var(--muted)" data-lang="en">Senior Data Engineer · Tech Lead GCP &amp; AI</p>
+
+  <ul class="footer-links">
+    <li><a href="mailto:aniss.cherkaoui@gmail.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> aniss.cherkaoui@gmail.com</a></li>
+    <li><a href="tel:+33673512274"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg> +33 6 73 51 22 74</a></li>
+    <li><a href="https://github.com/AnissC" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/anisscherkaoui/" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a></li>
+  </ul>
+
+  <p class="footer-copy" data-lang="fr">Remote · Paris · Bruxelles · Londres · Genève · International · 2026</p>
+  <p class="footer-copy" data-lang="en">Remote · Paris · Brussels · London · Geneva · International · 2026</p>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────────────────────────── -->
+<script>
+  // ── Language switch ──────────────────────────────────────────────────────────
+  let currentLang = 'fr';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('lang-hidden', el.dataset.lang !== lang);
+    });
+
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  }
+
+  // Init — show FR by default, hide EN
+  document.querySelectorAll('[data-lang="en"]').forEach(el => el.classList.add('lang-hidden'));
+  document.querySelectorAll('[data-lang="fr"]').forEach(el => el.classList.remove('lang-hidden'));
+
+  // ── Intersection Observer for fade-in ────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
